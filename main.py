@@ -17,6 +17,7 @@ LINE = (
 
 def main() -> None:
     """Write the line to entry.txt and verify it survived the trip."""
+    assert len(LINE) <= 160, f"line is {len(LINE)} characters, over the 160 limit"
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
 
